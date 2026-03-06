@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment Portal</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Cashfree SDK v3 -->
+    <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="form-wrapper">
+            <div class="header">
+                <div class="logo">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h2>Secure Payment</h2>
+                <p>Complete your payment securely with Cashfree</p>
+            </div>
+
+            <form id="payment-form">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" id="name" placeholder="John Doe" required autocomplete="name">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input type="email" id="email" placeholder="john@example.com" required autocomplete="email">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="tel" id="phone" placeholder="9876543210" required pattern="[0-9]{10}" autocomplete="tel">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="amount">Payment Amount (₹)</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                        <input type="number" id="amount" placeholder="0.00" min="1" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="captcha-group">
+                    <label>Verify you are human</label>
+                    <div class="captcha-container">
+                        <canvas id="captcha-canvas" width="160" height="50"></canvas>
+                        <button type="button" id="refresh-captcha" class="icon-btn" title="Refresh Captcha">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                        </button>
+                    </div>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-check"></i>
+                        <input type="text" id="captcha-input" placeholder="Enter Captcha Code" required>
+                    </div>
+                    <span id="captcha-error" class="error-msg">Incorrect captcha. Please try again.</span>
+                </div>
+
+                <button type="submit" id="submit-btn" class="submit-btn">
+                    <span class="btn-text">Proceed to Pay</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <div class="loader"></div>
+                </button>
+            </form>
+
+            <div class="secure-badge">
+                <i class="fa-solid fa-lock"></i> Secured by <strong>Cashfree Payments</strong>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

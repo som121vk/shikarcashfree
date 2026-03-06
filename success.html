@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"
+            style="background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, rgba(0, 0, 0, 0) 70%);"></div>
+        <div class="glow-orb orb-2"
+            style="background: radial-gradient(circle, rgba(79, 70, 229, 0.3) 0%, rgba(0, 0, 0, 0) 70%);"></div>
+    </div>
+
+    <div class="container success-container form-wrapper">
+        <div class="success-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <h2>Payment Successful!</h2>
+        <p>Thank you for your payment. Your transaction has been completed securely.</p>
+
+        <div class="details-card">
+            <div class="detail-row">
+                <span class="detail-label">Name</span>
+                <span class="detail-value" id="res-name">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Amount Paid</span>
+                <span class="detail-value" id="res-amount" style="color: var(--success); font-weight: 600;">-</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Transaction ID</span>
+                <span class="detail-value" style="font-family: monospace;">TXN<span id="res-txn"></span></span>
+            </div>
+        </div>
+
+        <a href="index.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i> Make Another Payment
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Retrieve simulated payment data
+            const details = localStorage.getItem('paymentDetails');
+            if (details) {
+                const parsed = JSON.parse(details);
+                document.getElementById('res-name').innerText = parsed.name || 'User';
+                document.getElementById('res-amount').innerText = `₹ ${parseFloat(parsed.amount).toFixed(2)}`;
+                // Clear simulated data
+                localStorage.removeItem('paymentDetails');
+            } else {
+                document.getElementById('res-name').innerText = 'Validating...';
+            }
+
+            // Generate a random mock transaction ID for display
+            document.getElementById('res-txn').innerText = Math.floor(Math.random() * 90000000) + 10000000;
+        });
+    </script>
+</body>
+
+</html>
